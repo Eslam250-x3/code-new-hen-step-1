@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>نظام معالجة المحتوى التعليمي | تحليل تفاعلي</title>
+   <script src="https://cdn.tailwindcss.com"></script>
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+   <script src="https://unpkg.com/feather-icons"></script>
+   <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+   
+   <style>
+       body {
+           font-family: 'Tajawal', sans-serif;
+           background-color: #f8fafc;
+           color: #1e293b;
+       }
+       
+       .gradient-bg {
+           background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 50%, #f0f9ff 100%);
+       }
+       
+       .pipeline-step {
+           transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+           border: 2px solid #e2e8f0;
+           background: white;
+       }
+       
+       .pipeline-step:hover, .pipeline-step.active {
+           border-color: #10b981;
+           background: linear-gradient(to bottom right, #f0fdf4, #d1fae5);
+           transform: translateY(-5px);
+           box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.1), 0 4px 6px -2px rgba(16, 185, 129, 0.05);
+       }
+       
+       .pipeline-resource {
+           transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+           border: 2px solid #e2e8f0;
+           background: white;
+       }
+       
+       .pipeline-resource:hover, .pipeline-resource.active {
+           border-color: #f59e0b;
+           background: linear-gradient(to bottom right, #fffbeb, #fef3c7);
+           transform: translateY(-5px);
+           box-shadow: 0 10px 15px -3px rgba(245, 158, 11, 0.1), 0 4px 6px -2px rgba(245, 158, 11, 0.05);
+       }
+       
+       .pipeline-arrow {
+           color: #cbd5e1;
+       }
+       
+       .details-card {
+           transition: opacity 0.5s ease-in-out;
+       }
+       
+       .accordion-content {
+           max-height: 0;
+           overflow: hidden;
+           transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+       }
+       
+       .accordion-content.open {
+           max-height: 1000px;
+           transition: max-height 0.5s ease-in, padding 0.5s ease-in;
+       }
+       
+       .code-block {
+           background: #1e293b;
+           color: #e2e8f0;
+           border-radius: 0.5rem;
+           padding: 1rem;
+           font-family: 'Courier New', monospace;
+           font-size: 0.875rem;
+           direction: ltr;
+           text-align: left;
+           white-space: pre-wrap;
+           word-wrap: break-word;
+           border-left: 4px solid #10b981;
+       }
+       
+       .step-badge {
+           background: linear-gradient(to right, #10b981, #059669);
+           color: white;
+       }
+       
+       .resource-badge {
+           background: linear-gradient(to right, #f59e0b, #d97706);
+           color: white;
+       }
+       
+       .shadow-soft {
+           box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+       }
+       
+       .hover-scale {
+           transition: transform 0.3s ease;
+       }
+       
+       .hover-scale:hover {
+           transform: scale(1.02);
+       }
+   </style>
+</head>
+<body class="antialiased gradient-bg">
+   <div class="container mx-auto px-4 md:px-8 py-8">
+       <header class="text-center mb-12" data-aos="fade-down">
+           <div class="inline-block px-4 py-2 rounded-full bg-white shadow-soft mb-4">
+               <span class="text-emerald-600 font-bold">نظام معالجة المحتوى التعليمي</span>
+           </div>
+           <h1 class="text-3xl md:text-5xl font-bold text-slate-800 leading-tight">تحليل تفاعلي لنظام معالجة المحتوى</h1>
+           <p class="mt-4 text-lg md:text-xl text-slate-600 max-w-3xl mx-auto">استكشف الخطوات والمكونات لنظام معالجة المحتوى التعليمي بشكل تفاعلي ومبسط</p>
+       </header>
+
+       <main>
+           <section class="bg-white rounded-2xl shadow-lg p-6 md:p-8 mb-12 hover-scale" data-aos="fade-up">
+               <div class="flex items-center mb-6">
+                   <i data-feather="info" class="w-6 h-6 text-emerald-500 mr-2"></i>
+                   <h2 class="text-2xl font-bold text-slate-800">نظرة عامة على النظام</h2>
+               </div>
+               <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                   <div class="space-y-4 text-slate-700">
+                       <p class="leading-relaxed">يقدم هذا النظام حلاً متكاملاً لمعالجة المحتوى التعليمي بدءاً من ملفات ZIP الأولية وحتى الحزمة النهائية الجاهزة للاستخدام. تم تصميم النظام ليكون قوياً وموثوقاً مع سلسلة من الخطوات المنطقية التي تضمن جودة وسلامة البيانات.</p>
+                       <div class="p-4 bg-emerald-50 border-r-4 border-emerald-500 rounded-lg">
+                           <h4 class="font-bold text-slate-800 flex items-center">
+                               <i data-feather="list" class="w-4 h-4 mr-2"></i>
+                               ترتيب التنفيذ الموصى به
+                           </h4>
+                           <ol class="list-decimal list-inside mt-2 space-y-2">
+                               <li class="font-mono text-sm bg-slate-100 px-2 py-1 rounded inline-block">rename_mt.py</li>
+                               <li class="font-mono text-sm bg-slate-100 px-2 py-1 rounded inline-block">validate_mt.py</li>
+                               <li class="font-mono text-sm bg-slate-100 px-2 py-1 rounded inline-block">xml_json.py</li>
+                               <li class="font-mono text-sm bg-slate-100 px-2 py-1 rounded inline-block">presentation_slides.py</li>
+                               <li class="font-mono text-sm bg-slate-100 px-2 py-1 rounded inline-block">question_slides.py</li>
+                               <li class="font-mono text-sm bg-slate-100 px-2 py-1 rounded inline-block">package.py</li>
+                           </ol>
+                       </div>
+                   </div>
+                   <div class="space-y-4 text-slate-700">
+                        <h3 class="text-lg font-bold text-slate-800 flex items-center">
+                            <i data-feather="folder" class="w-4 h-4 mr-2"></i>
+                            هيكل المجلدات الأساسي
+                        </h3>
+                        <p class="leading-relaxed">يعتمد النظام على بنية مجلدات محددة لضمان سير العمل بشكل صحيح ومنظم:</p>
+                        <ul class="space-y-3">
+                           <li class="flex items-start">
+                               <span class="step-badge text-xs font-medium px-3 py-1 rounded-full mr-2">input</span>
+                               <span>المجلد الذي يحتوي على ملفات ZIP الأصلية (<code class="font-mono bg-slate-100 px-1 rounded">data/input/</code>)</span>
+                           </li>
+                           <li class="flex items-start">
+                               <span class="step-badge text-xs font-medium px-3 py-1 rounded-full mr-2">temp</span>
+                               <span>مساحة العمل المؤقتة للمعالجة (<code class="font-mono bg-slate-100 px-1 rounded">data/temp/</code>)</span>
+                           </li>
+                           <li class="flex items-start">
+                               <span class="step-badge text-xs font-medium px-3 py-1 rounded-full mr-2">output</span>
+                               <span>الوجهة النهائية للحزم المكتملة (<code class="font-mono bg-slate-100 px-1 rounded">data/output/</code>)</span>
+                           </li>
+                        </ul>
+                   </div>
+               </div>
+           </section>
+
+           <section id="pipeline-section" class="mb-12" data-aos="fade-up">
+               <div class="flex justify-center mb-8">
+                   <h2 class="text-2xl font-bold text-center text-slate-800 inline-flex items-center">
+                       <i data-feather="git-merge" class="w-6 h-6 mr-2"></i>
+                       مخطط سير العمليات التفاعلي
+                   </h2>
+               </div>
+               <div id="pipeline-diagram" class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4 rtl:md:space-x-reverse flex-wrap">
+               </div>
+           </section>
+
+           <section id="details-section-container" data-aos="fade-up">
+               <div id="details-section" class="bg-white rounded-2xl shadow-lg p-6 md:p-8 min-h-[300px] flex items-center justify-center transition-all duration-500 hover-scale">
+                    <div class="text-center py-8">
+                       <i data-feather="compass" class="mx-auto w-12 h-12 text-slate-300"></i>
+                       <h3 class="mt-4 text-xl font-medium text-slate-700">استكشف النظام</h3>
+                       <p class="mt-2 text-slate-500">انقر على أي خطوة في المخطط أعلاه لعرض التفاصيل الفنية الكاملة</p>
+                     </div>
+               </div>
+           </section>
+          
+           <section class="bg-white rounded-2xl shadow-lg p-6 md:p-8 mt-12 hover-scale" data-aos="fade-up">
+               <div class="flex items-center mb-6">
+                   <i data-feather="alert-triangle" class="w-6 h-6 text-amber-500 mr-2"></i>
+                   <h2 class="text-2xl font-bold text-slate-800">نصائح واستكشاف الأخطاء</h2>
+               </div>
+               <ul class="list-disc list-inside space-y-4 text-slate-700">
+                   <li class="flex items-start">
+                       <span class="bg-emerald-100 text-emerald-800 text-xs font-medium px-2 py-0.5 rounded-full mr-2">ترتيب</span>
+                       <span>تنفيذ الاسكريبتات بالترتيب الصحيح ضروري لضمان سير العمل. تابع المخرجات في كل خطوة (✅ للنجاح، ❌ للخطأ).</span>
+                   </li>
+                   <li class="flex items-start">
+                       <span class="bg-rose-100 text-rose-800 text-xs font-medium px-2 py-0.5 rounded-full mr-2">أخطاء</span>
+                       <span>تأكد من وجود الملفات المطلوبة، تثبيت المكتبات، واتصال الإنترنت. تحقق من رسائل الخطأ مثل `No ZIP found` أو `API timeout`.</span>
+                   </li>
+                   <li class="flex items-start">
+                       <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2 py-0.5 rounded-full mr-2">اختبار</span>
+                       <span>قبل تشغيل النظام على بيانات حقيقية، اختبر باستخدام `session_id` وهمي وراقب الملفات في `data/temp/`.</span>
+                   </li>
+                   <li class="flex items-start">
+                       <span class="bg-purple-100 text-purple-800 text-xs font-medium px-2 py-0.5 rounded-full mr-2">أداء</span>
+                       <span>في `question_slides.py`، يمكن زيادة عدد العمال (`-w 4`) لتسريع عملية تحميل البيانات للجلسات الكبيرة.</span>
+                   </li>
+                   <li class="flex items-start">
+                       <span class="bg-amber-100 text-amber-800 text-xs font-medium px-2 py-0.5 rounded-full mr-2">أمان</span>
+                       <span>مفتاح API (`API_SECRET`) يجب نقله إلى متغيرات بيئة آمنة بدلاً من تركه في الشيفرة المصدرية.</span>
+                   </li>
+                   <li class="flex items-start">
+                       <span class="bg-sky-100 text-sky-800 text-xs font-medium px-2 py-0.5 rounded-full mr-2">تنسيق</span>
+                       <span>تأكد أن `session_id` يتكون من 12 رقمًا بالضبط، حيث تتحقق معظم الاسكريبتات من ذلك باستخدام `^\d{12}$`.</span>
+                   </li>
+               </ul>
+           </section>
+       </main>
+       
+       <footer class="mt-16 text-center text-slate-500 text-sm">
+           <p>نظام معالجة المحتوى التعليمي | تصميم تفاعلي © 2023</p>
+       </footer>
+   </div>
+
+   <script>
+       document.addEventListener('DOMContentLoaded', () => {
+           AOS.init({
+               duration: 800,
+               easing: 'ease-in-out',
+               once: true
+           });
+           feather.replace();
+           
+           const pipelineData = {
+               'rename_mt': {
+                   title: '1. التوقيع الرقمي',
+                   script: 'rename_mt.py',
+                   type: 'script',
+                   purpose: 'يعيد تسمية ملف ZIP الأصلي بإضافة بصمة فريدة (وقت وتوقيع سلامة) لضمان تتبع النسخ ومنع التكرار. هذه الخطوة أساسية لضمان نزاهة البيانات طوال عملية المعالجة.',
+                   inputs: 'ملف `{session_id}_mt.zip` في `data/input/`.',
+                   steps: [
+                       { title: 'الحصول على وقت NTP', detail: 'يرسل حزمة UDP إلى خادم NTP (مثل pool.ntp.org) ويحلل الرد باستخدام `struct.unpack` للحصول على الثواني الدقيقة.' },
+                       { title: 'ترميز الوقت (Base36)', detail: 'يحول رقم Unix Epoch إلى سلسلة نصية صغيرة (lowercase) باستخدام الأبجدية `0-9` و `a-z`.'},
+                       { title: 'حساب قيمة التحقق (CRC32)', detail: 'يقرأ الملف على شكل أجزاء (chunks) بحجم 1MB ويطبق دالة `zlib.crc32` لحساب البصمة الرقمية كقيمة ست عشرية (hex) من 8 خانات.'}
+                   ],
+                   outputs: 'الملف الأصلي بعد إعادة تسميته إلى: `{session_id}_mt_{base36epoch}_{crc32}.zip`.',
+                   execution: 'python rename_mt.py <session_id>',
+                   notes: [
+                       'يجب أن يكون اسم الملف الأصلي مطابقاً لـ `{session_id}_mt.zip`.',
+                       'إذا فشل الاتصال بخادم NTP (مثلاً بسبب عدم وجود إنترنت)، ستتوقف العملية.'
+                   ]
+               },
+               'validate_mt': {
+                   title: '2. التحقق الصارم',
+                   script: 'validate_mt.py',
+                   type: 'script',
+                   purpose: 'يعمل كحارس بوابة للنظام. يقوم بفحص شامل ودقيق لملف `_mt.zip` للتأكد من مطابقته للمواصفات بنسبة 100% قبل السماح له بالمرور. هذه الخطوة حاسمة لضمان جودة المدخلات.',
+                   inputs: 'ملف بالاسم الدقيق `{session_id}_mt.zip` في `data/input`.',
+                   steps: [
+                       { title: 'تحليل XML', detail: 'يستخدم `xml.etree.ElementTree` لفحص بنية الملف، والتحقق من وجود السمات (attributes) الإلزامية وأنواع الشرائح (title, toc).'},
+                       { title: 'عد صفحات PDF', detail: 'يستخدم مكتبة `PyPDF2` أو `pypdf` لعد الصفحات الفعلية في ملف PDF ومقارنتها بالعدد المتوقع من XML.' },
+                       { title: 'التحقق عبر API', detail: 'يستخدم مكتبة `requests` لاستدعاء API خارجي والتأكد من صحة بيانات الأسئلة. يستخدم `dotenv` لتحميل مفاتيح API السرية.' },
+                       { title: 'إنشاء تقارير', detail: 'عند تشغيله على كل الملفات (`all`)، يقوم بإنشاء تقرير نصي شامل بالنتائج في مجلد مؤقت.' }
+                   ],
+                   outputs: 'رسالة نجاح (✅) أو فشل (❌) في سطر الأوامر. يعيد رمز خروج `0` للنجاح و `1` للفشل.',
+                   execution: 'python validate_mt.py <session_id> -v',
+                   notes: [
+                       'يتطلب وجود ملف `.env` يحتوي على مفاتيح API صالحة.',
+                       'إذا لم يتم تثبيت مكتبة PDF، سيفشل الاسكريبت. (`pip install PyPDF2`)',
+                       'يتحقق من الترتيب التسلسلي للأسئلة متعددة الأجزاء.'
+                   ]
+               },
+               'xml_json_xslt': {
+                   title: 'مورد: قالب التحويل',
+                   script: 'xml_json.xslt',
+                   type: 'resource',
+                   purpose: 'هذا ليس اسكريبت بايثون، بل هو قالب مكتوب بلغة XSLT. يعمل كمجموعة من القواعد التي تخبر اسكريبت `xml_json.py` بكيفية تحويل بنية ملف XML المعقدة إلى بنية أخرى أبسط تمهيدًا لتحويلها إلى JSON. هذا الفصل بين منطق التحويل والكود الرئيسي يجعل النظام أكثر مرونة وقابلية للصيانة.',
+                   inputs: 'يُستخدم داخليًا بواسطة `xml_json.py`، ويُطبق على ملف `{session_id}.xml`.',
+                   steps: [
+                       { title: 'مطابقة العناصر', detail: 'يستخدم قوالب `xsl:template` لتحديد كيفية التعامل مع كل عنصر في XML الأصلي مثل `<metasession>` و `<slide>`.'},
+                       { title: 'استخراج وتنسيق البيانات', detail: 'يستخرج قيمًا محددة وينسقها، مثل استخراج `base_id` من `question_id` أو إضافة أصفار بادئة لأرقام الأجزاء.'},
+                       { title: 'بناء الهيكل الجديد', detail: 'يقوم ببناء هيكل XML وسيط جديد يعكس تمامًا البنية المطلوبة لملف JSON النهائي.'}
+                   ],
+                   outputs: 'مستند XML وسيط (في الذاكرة)، والذي يتم تحويله لاحقًا إلى JSON.',
+                   execution: 'لا يتم تشغيله مباشرة. يُستخدم بواسطة `xml_json.py`.',
+                   notes: [
+                       'فصل منطق التحويل في هذا الملف يجعل الكود الرئيسي أكثر نظافة وسهولة في الصيانة.',
+                       'أي تغيير مطلوب في بنية JSON النهائية يتطلب على الأرجح تعديل هذا القالب أولاً.'
+                   ]
+               },
+               'xml_json': {
+                   title: '3. تحويل البنية',
+                   script: 'xml_json.py',
+                   type: 'script',
+                   purpose: 'تحويل البيانات من صيغة XML إلى صيغة JSON، باستخدام قالب XSLT، لجعلها أخف وأسهل في التعامل معها برمجياً. هذه الخطوة أساسية لتبسيط البيانات للمعالجة في الخطوات اللاحقة.',
+                   inputs: 'ملف ZIP بالاسم الجديد (`{session_id}_mt_{...}.zip`).',
+                   steps: [
+                       { title: 'تهيئة مساحة العمل', detail: 'يقوم بحذف المجلد `{session_id}` الموجود مسبقًا في `data/temp/` لضمان عدم وجود ملفات قديمة.' },
+                       { title: 'تطبيق تحويل XSLT', detail: 'يستخدم مكتبة `lxml.etree.XSLT` لتطبيق قواعد التحويل الموجودة في ملف `xml_json.xslt` على محتوى الـ XML.' },
+                       { title: 'التحقق الصارم (Strict Validation)', detail: 'بعد التحويل، يتحقق من أن الحقول الأساسية مثل `number_of_slides` ليست فارغة وأنها تتطابق مع عدد العناصر الفعلي.' },
+                       { title: 'إضافة بيانات وصفية', detail: 'يضيف `utc_timestamp` (من NTP) و `mt_crc32` (من اسم الملف) إلى بداية كائن JSON.' }
+                   ],
+                   outputs: 'ملف JSON منظم في `data/temp/{session_id}/{session_id}.json`.',
+                   execution: 'python xml_json.py <session_id>',
+                   notes: [
+                       'يعتمد بشكل أساسي على ملف `xml_json.xslt`.',
+                       'يتبع مبدأ "الفشل السريع" (Fail-Fast)، أي خطأ في التحويل أو التحقق يوقف العملية فوراً.'
+                   ]
+               },
+               'presentation_slides': {
+                   title: '4. معالجة شرائح العرض',
+                   script: 'presentation_slides.py',
+                   type: 'script',
+                   purpose: 'استخراج ومعالجة كل الأصول (assets) المتعلقة بشرائح العرض التقديمي (غير الأسئلة). هذه الخطوة تحول الشرائح من صيغتها الأصلية إلى تنسيقات مناسبة للاستخدام النهائي.',
+                   inputs: 'ملف JSON في `data/temp` وملف ZIP في `data/input`.',
+                   steps: [
+                       { title: 'فلترة الشرائح ونسخ TEX', detail: 'يقرأ JSON ويختار شرائح `presentation` فقط. ينسخ ملفات `.tex` الخاصة بها، متجاهلاً شرائح العنوان.' },
+                       { title: 'تقطيع PDF وإنشاء صور', detail: 'يستخدم `PyMuPDF` لاستخراج صفحات PDF ثم يحولها إلى صور `pixmap`. بعد ذلك، يستخدم `Pillow` لحفظ الصور بجودة عالية وبثلاثة أحجام مختلفة: 4096x3072, 1024x768, و 512x384.' }
+                   ],
+                   outputs: 'بنية مجلدات منظمة في `data/temp/{session_id}` لكل شريحة عرض.',
+                   execution: 'python presentation_slides.py <session_id> -v',
+                   notes: [
+                       'يتطلب تثبيت مكتبتي `PyMuPDF` و `Pillow`.',
+                       'يقوم بالتحقق من أن عدد صفحات PDF يطابق عدد شرائح العرض، وإلا فإنه يتوقف.'
+                   ]
+               },
+               'question_slides': {
+                   title: '5. معالجة شرائح الأسئلة',
+                   script: 'question_slides.py',
+                   type: 'script',
+                   purpose: 'استخراج ومعالجة الأصول المتعلقة بشرائح الأسئلة، والتي تتطلب جلب بيانات ديناميكية من الإنترنت. هذه الخطوة الأكثر تعقيداً بسبب اعتمادها على مصادر خارجية.',
+                   inputs: 'ملف JSON في `data/temp`.',
+                   steps: [
+                       { title: 'استدعاء API وتحميل', detail: 'يجمع كل `question_id` فريدة، ثم يستدعي API للحصول على رابط ملف ZIP خاص بكل سؤال.' },
+                       { title: 'المعالجة المتوازية (Concurrency)', detail: 'يستخدم `ThreadPoolExecutor` لتحميل ملفات ZIP بشكل متوازٍ لتسريع العملية، ويمكن التحكم في عدد العمليات المتزامنة عبر المعامل `-w`.' },
+                       { title: 'استخراج الأصول', detail: 'يستخرج من كل ZIP ملفات XML والصور. يقوم بتحليل XML باستخدام `etree` لاستخلاص أي صور مرتبطة إضافية.' }
+                   ],
+                   outputs: 'بنية مجلدات منظمة في `data/temp/{session_id}` لكل شريحة سؤال.',
+                   execution: 'python question_slides.py <session_id> -v -w 4',
+                   notes: [
+                       'مفتاح الـ API السري (`API_SECRET`) مكتوب بشكل واضح في الكود، وهذا يعتبر ممارسة غير آمنة في بيئات الإنتاج.',
+                       'يضبط مهلة زمنية للاتصال (10 ثوانٍ) والقراءة (10 دقائق) لتجنب توقف العملية.'
+                   ]
+               },
+               'package': {
+                   title: '6. التجميع النهائي',
+                   script: 'package.py',
+                   type: 'script',
+                   purpose: 'تجميع كل الأصول التي تمت معالجتها في حزمة نهائية واحدة، مع اسم ملف شامل وموثق. هذه الخطوة النهائية تنتج الملف الجاهز للتوزيع والاستخدام.',
+                   inputs: 'كل محتويات مجلد `data/temp/{session_id}`.',
+                   steps: [
+                       { title: 'استخراج بيانات التتبع', detail: 'يقرأ `mt_epoch` و `mt_crc32` من اسم ملف ZIP المدخل، ويحول `utc_timestamp` من ملف JSON إلى `nm_epoch`.' },
+                       { title: 'إنشاء ZIP وتعبئته', detail: 'يستخدم `zipfile.ZIP_DEFLATED` لإنشاء أرشيف مضغوط. يضيف جميع الملفات من المجلد المؤقت تحت مجلد داخلي بالاسم `{session_id}_nm/`.'},
+                       { title: 'حساب CRC32 النهائي وإعادة التسمية', detail: 'بعد إنشاء ملف ZIP المؤقت، يقوم بحساب بصمته الرقمية (`nm_crc32`) ثم يعيد تسميته إلى الاسم النهائي.' }
+                   ],
+                   outputs: 'ملف ZIP نهائي في `data/output` بالصيغة: `{session_id}_nm_{mt_epoch}_{mt_crc32}_{nm_epoch}_{nm_crc32}.zip`.',
+                   execution: 'python package.py <session_id> -v',
+                   notes: [
+                       'يقوم بحذف أي ملف ZIP نهائي موجود مسبقًا بنفس الاسم قبل إنشاء الملف الجديد.',
+                       'هذا الاسكريبت هو تتويج لنجاح جميع الخطوات السابقة.'
+                   ]
+               }
+           };
+
+           const diagramContainer = document.getElementById('pipeline-diagram');
+           const detailsSection = document.getElementById('details-section');
+           const keys = Object.keys(pipelineData);
+
+           keys.forEach((key, index) => {
+               const stepData = pipelineData[key];
+              
+               const element = document.createElement('div');
+               const isResource = stepData.type === 'resource';
+               element.className = isResource ? 'pipeline-resource cursor-pointer border-2 rounded-xl p-4 w-full md:w-56 text-center shadow-sm' : 'pipeline-step cursor-pointer border-2 rounded-xl p-4 w-full md:w-56 text-center shadow-sm';
+               element.dataset.step = key;
+              
+               const iconBg = isResource ? 'bg-amber-50 border-amber-100' : 'bg-emerald-50 border-emerald-100';
+               const iconText = isResource ? 'text-amber-600' : 'text-emerald-600';
+               const iconContent = isResource ? '⚙️' : `${index + 1}`;
+
+               element.innerHTML = `
+                   <div class="flex items-center justify-center h-12 w-12 mx-auto rounded-full border-2 ${iconBg} mb-3">
+                       <span class="text-xl font-bold ${iconText}">${iconContent}</span>
+                   </div>
+                   <p class="font-semibold text-slate-700">${stepData.title.split(': ')[1] || stepData.title.split('. ')[1]}</p>
+                   <p class="text-sm text-slate-500 mt-1">${stepData.script}</p>
+               `;
+               diagramContainer.appendChild(element);
+
+               if (index < keys.length - 1) {
+                   const arrowElement = document.createElement('div');
+                   arrowElement.className = 'pipeline-arrow text-3xl transform md:-rotate-90 rtl:md:rotate-90';
+                   arrowElement.innerHTML = '<i data-feather="arrow-right" class="w-8 h-8 text-slate-300"></i>';
+                   diagramContainer.appendChild(arrowElement);
+               }
+           });
+
+           diagramContainer.addEventListener('click', (e) => {
+               const stepElement = e.target.closest('.pipeline-step, .pipeline-resource');
+               if (stepElement) {
+                   const stepKey = stepElement.dataset.step;
+                   updateDetails(stepKey);
+                  
+                   document.querySelectorAll('.pipeline-step, .pipeline-resource').forEach(el => el.classList.remove('active'));
+                   stepElement.classList.add('active');
+
+                   if (window.innerWidth < 768) {
+                       document.getElementById('details-section-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                   }
+               }
+           });
+
+           function updateDetails(stepKey) {
+               const data = pipelineData[stepKey];
+               detailsSection.style.opacity = '0';
+
+               setTimeout(() => {
+                   let stepsHtml = data.steps.map((step) => `
+                       <div class="border-t border-slate-200">
+                           <div class="accordion-trigger flex justify-between items-center py-4 cursor-pointer group">
+                               <h4 class="font-semibold text-slate-800 group-hover:text-emerald-600">${step.title}</h4>
+                               <svg class="w-5 h-5 text-slate-400 group-hover:text-emerald-500 transform transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                               </svg>
+                           </div>
+                           <div class="accordion-content pr-4 border-r-2 border-emerald-200">
+                               <p class="text-slate-600 pb-4 leading-relaxed">${step.detail}</p>
+                           </div>
+                       </div>
+                   `).join('');
+
+                   let notesHtml = data.notes.map(note => `<li class="mb-2 text-slate-600 leading-relaxed">${note}</li>`).join('');
+
+                   detailsSection.innerHTML = `
+                       <div class="details-card w-full">
+                           <div class="flex items-center mb-6">
+                               <div class="flex items-center justify-center h-10 w-10 rounded-full ${data.type === 'resource' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'} mr-3">
+                                   <i data-feather="${data.type === 'resource' ? 'file-text' : 'code'}" class="w-5 h-5"></i>
+                               </div>
+                               <div>
+                                   <h2 class="text-2xl md:text-3xl font-bold text-slate-800">${data.title}</h2>
+                                   <p class="text-lg ${data.type === 'resource' ? 'text-amber-600' : 'text-emerald-600'} font-semibold">${data.script}</p>
+                               </div>
+                           </div>
+                           
+                           <p class="text-slate-700 leading-relaxed mb-6 px-1">${data.purpose}</p>
+
+                            <div class="mb-6">
+                               <h3 class="font-bold text-slate-700 mb-3 flex items-center">
+                                   <i data-feather="terminal" class="w-4 h-4 mr-2"></i>
+                                   أمر التنفيذ
+                               </h3>
+                               <div class="code-block">${data.execution}</div>
+                           </div>
+
+                           <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                               <div class="bg-slate-50 rounded-lg p-4 border border-slate-200">
+                                   <h3 class="font-bold text-slate-700 mb-2 flex items-center">
+                                       <i data-feather="download" class="w-4 h-4 mr-2"></i>
+                                       المدخلات
+                                   </h3>
+                                   <p class="text-slate-600">${data.inputs}</p>
+                               </div>
+                               <div class="bg-slate-50 rounded-lg p-4 border border-slate-200">
+                                   <h3 class="font-bold text-slate-700 mb-2 flex items-center">
+                                       <i data-feather="upload" class="w-4 h-4 mr-2"></i>
+                                       المخرجات
+                                   </h3>
+                                   <p class="text-slate-600">${data.outputs}</p>
+                               </div>
+                           </div>
+
+                           <div class="mb-8">
+                               <h3 class="text-xl font-bold text-slate-700 mb-4 flex items-center">
+                                   <i data-feather="list" class="w-5 h-5 mr-2"></i>
+                                   الخطوات بالتفصيل الفني
+                               </h3>
+                               <div class="space-y-2">
+                                   ${stepsHtml}
+                               </div>
+                           </div>
+                          
+                           <div class="mt-8">
+                               <h3 class="text-xl font-bold text-slate-700 mb-4 flex items-center">
+                                   <i data-feather="alert-circle" class="w-5 h-5 mr-2"></i>
+                                   نقاط فنية هامة
+                               </h3>
+                               <ul class="list-disc list-inside space-y-2">
+                                   ${notesHtml}
+                               </ul>
+                           </div>
+                       </div>
+                   `;
+                   detailsSection.style.opacity = '1';
+                  
+                   detailsSection.querySelectorAll('.accordion-trigger').forEach(trigger => {
+                       trigger.addEventListener('click', () => {
+                           const content = trigger.nextElementSibling;
+                           const icon = trigger.querySelector('svg');
+                           content.classList.toggle('open');
+                           icon.classList.toggle('rotate-180');
+                       });
+                   });
+                   feather.replace();
+
+               }, 250);
+           }
+       });
+   </script>
+   <script>feather.replace();</script>
+</body>
+</html>
